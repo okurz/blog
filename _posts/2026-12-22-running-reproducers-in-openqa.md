@@ -252,3 +252,15 @@ openqa-cli api --o3 -X POST custom_tests \
 
 Then open the job URL, or fetch the JSON, and let the result decide what you tell
 the reporter: red means the problem still reproduces, green means it is gone.
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({startOnLoad: false});
+  document.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+    const div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = code.textContent;
+    code.parentElement.replaceWith(div);
+  });
+  mermaid.run({querySelector: '.mermaid'});
+</script>
