@@ -35,14 +35,14 @@ sed -e 's/.*"data": *"//' -e 's/".*//' /tmp/a.json | base64 -d > /tmp/repro.sh
 chmod +x /tmp/repro.sh && /tmp/repro.sh
 ```
 
-[Job 6407181](https://openqa.opensuse.org/tests/6407181) (passed):
+[Job 6423581](https://openqa.opensuse.org/tests/6423581) (passed):
 
 ```
 ### stopping nfs-server (the trigger)
-RESULT: no loop on kernel 7.3.8-1-default
+RESULT: no loop on kernel 7.3.9-1-default
 ```
 
-The report was about kernel 7.3.7-1; this image ships 7.3.8-1 and the loop is
+The report was about kernel 7.3.7-1; this image ships 7.3.9-1 and the loop is
 gone — a green job that confirms the fix.
 
 ### Bug 1282332: pNFS flexfiles write/close stall
@@ -52,11 +52,11 @@ setup script that exports a loopback NFS 4.1 share, and a C reproducer that
 creates, writes and closes 100 files and exits non-zero when a `close()` takes
 longer than one second.
 
-[Job 6407182](https://openqa.opensuse.org/tests/6407182) (passed):
+[Job 6423582](https://openqa.opensuse.org/tests/6423582) (passed):
 
 ```
 == Mounting 127.0.0.1:/srv/nfs_repro at /mnt/repro (vers=4.1, proto=tcp) ==
-Done: 100 files, 0 slow closes (>1000ms), max close=2.6 ms, avg close=0.91 ms
+Done: 100 files, 0 slow closes (>1000ms), max close=3.0 ms, avg close=1.06 ms
 ```
 
 ### Bug 1291197: `rpm --import` rejects armor without a trailing newline
@@ -69,7 +69,7 @@ tail -c 1 /tmp/key.asc | od -c
 rpm --import /tmp/key.asc
 ```
 
-[Job 6407183](https://openqa.opensuse.org/tests/6407183) (failed):
+[Job 6423529](https://openqa.opensuse.org/tests/6423529) (failed):
 
 ```
 0000000   -
@@ -116,6 +116,7 @@ schedule = tests/boot/boot_to_desktop
 DESKTOP = textmode
 console = root-console
 qemucpu = host
+QEMURAM = 4096
 ```
 
 The image is a current Tumbleweed qcow2 republished under a stable name, so the
@@ -257,8 +258,7 @@ Guardrails matter because attachments are untrusted code:
   fix for distributed instances,
   [os-autoinst PR 3156](https://github.com/os-autoinst/os-autoinst/pull/3156),
   merged on 2026-12-16 and runs on openqa.opensuse.org, so a call with only the
-  reproducer works end to end there. The three jobs above were run just before
-  that package landed and therefore still carried the job settings explicitly.
+  reproducer works end to end there, as the three jobs above show.
 - openqa.suse.de runs an older os-autoinst than the fix, so its custom tests
   will follow once the next package is deployed.
 
