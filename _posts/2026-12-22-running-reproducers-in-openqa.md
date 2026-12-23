@@ -119,7 +119,9 @@ qemucpu = host
 ```
 
 The image is a current Tumbleweed qcow2 republished under a stable name, so the
-section does not change with every snapshot. `schedule` boots the system before
+section does not change with every snapshot. It has to be refreshed with new
+snapshots: its zypper repositories point at openQA repository assets that are
+cleaned up after a while, and an old image then fails to install packages. `schedule` boots the system before
 the custom module starts, `DESKTOP = textmode` tells the test distribution that
 the image has no graphical desktop, and `console` and `qemucpu` match the
 image. Any key in upper case is passed to the job as a setting, which is how
@@ -251,13 +253,12 @@ Guardrails matter because attachments are untrusted code:
   live on openqa.opensuse.org and openqa.suse.de.
 - openqa.opensuse.org now has the `[custom_test]` defaults above: a call with
   only the reproducer resolves image, console, CPU model and `DESKTOP`.
-- Custom test module code is delivered to the worker as a job asset. On
-  distributed instances (asset cache instead of a shared factory) the worker
-  needs the os-autoinst fix from
-  [os-autoinst PR 3156](https://github.com/os-autoinst/os-autoinst/pull/3156);
-  until that is released, an instance can either provide its own module via
-  `[custom_test] module` or use the worker's `OS_AUTOINST_GIT_REPO` support to
-  build the fix per job, as the examples in this post did.
+- Custom test module code is delivered to the worker as a job asset. The worker
+  fix for distributed instances,
+  [os-autoinst PR 3156](https://github.com/os-autoinst/os-autoinst/pull/3156),
+  merged on 2026-12-16 and runs on openqa.opensuse.org, so a call with only the
+  reproducer works end to end there. The three jobs above were run just before
+  that package landed and therefore still carried the job settings explicitly.
 - openqa.suse.de runs an older os-autoinst than the fix, so its custom tests
   will follow once the next package is deployed.
 
