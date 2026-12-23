@@ -1,3 +1,5 @@
 title: Oliver Kurz
 description: Notes on openQA and software testing
 theme: minima
+header_pages:
+  - about.md
